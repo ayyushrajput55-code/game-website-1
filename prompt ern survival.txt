@@ -1,0 +1,763 @@
+1. Complete analysis of your existing game
+shacknews.com
+
+
+10
+Playable realms / levels
+
+
+4
+Major boss encounters
+
+
+8
+Enemy varieties
+
+
+8
+Character skins
+
+
+
+
+A. Game genre and gameplay
+Your game is a:
+- 2D pixel-art dark fantasy action platformer.
+- Side-view, fixed-arena combat game.
+- Level-based progression game.
+- Single-player experience.
+- Keyboard and touch-control compatible game.
+Important observation: Your current game is not an open-world game. It uses a 1000 × 600 game arena, where enemies enter from the sides. Each level changes its environment, obstacles, platforms and enemies.
+B. Your existing ten levels
+
+
+01. Abandoned Village
+
+Basic enemies, introductory movement, jumping and combat.
+
+
+
+
+02. Dark Forest
+
+Faster enemies and mysterious creatures.
+
+
+
+
+03. Lava Cave
+
+Lava pits, bombers and difficult jumps.
+
+
+
+
+04. Frozen Mountains
+
+Ice platforms and flying enemies.
+
+
+
+
+05. Shadow Boss
+
+Shadow King boss encounter.
+
+
+
+
+06. Haunted Castle
+
+Moving platforms, necromancers and spectral enemies.
+
+
+
+
+07. Cyber City
+
+Timed laser hazards and Ice Titan boss.
+
+
+
+
+08. Ancient Temple
+
+Rune-switch puzzle and sealed gate.
+
+
+
+
+09. Demon Fortress
+
+Elite enemies and Cyber Beast boss.
+
+
+
+
+10. Final War
+
+Three-phase Dark Lord final boss battle.
+
+
+
+C. Existing character abilities
+Your code already implements five special powers:
+Power	Existing function
+Thunder	Lightning effects against nearby enemies
+Shield	Temporary protection
+Fire Blast	Powerful magical area attack
+Dash	Quick movement with temporary invulnerability
+Ultimate	Eight-second enhanced-power state
+The ultimate meter fills as enemies are defeated.
+D. Existing enemy varieties
+Your game contains eight enemy classes:
+1. Basic enemy
+2. Speed enemy
+3. Armoured enemy
+4. Flying enemy
+5. Giant enemy
+6. Bomber
+7. Necromancer
+8. Mimic
+There are also four major bosses:
+- Shadow King
+- Ice Titan
+- Cyber Beast
+- Dark Lord
+Bosses have health bars, attack-warning messages and multiple phases where applicable.
+E. Existing progression system
+Your project already has several useful systems:
+- Coins and score.
+- High-score tracking.
+- Unlockable levels and checkpoints.
+- Character skins.
+- Upgrade shop.
+- Daily challenges.
+- Seven achievements.
+- Three difficulty settings.
+- Sound effects and procedural background music.
+- LocalStorage save system.
+- Pause, victory and game-over screens.
+- Mobile touch controls.
+- Minimap and enemy indicators.
+This is a much more developed foundation than a simple beginner platform game.
+F. Technical structure of your project
+Your uploaded project uses:
+Component	Technology
+Frontend	React 19
+Programming	TypeScript
+Game rendering	HTML5 Canvas 2D
+Styling	Tailwind CSS
+Build system	Vite
+Audio	Web Audio API
+Save system	Browser LocalStorage
+Animation	Custom pixel-art sprite rendering
+The game loop uses requestAnimationFrame with a capped time step, targeting smooth 60 FPS gameplay.
+What I found that needs improvement
+These are important improvements I would include in the next version:
+1. Arena variety: All ten levels use a fixed-width arena. Add optional scrolling stages and more varied layouts without losing the original arena mode.
+2. Character animation: Add more frames for running, jumping, landing, taking damage and casting powers.
+3. Boss encounters: Make each boss visually distinct, with clearer attack warnings, multiple patterns and more noticeable phase transitions.
+4. Level identity: Give each realm more distinctive environmental objects, backgrounds, lighting and atmosphere.
+5. Progression: Add meaningful rewards for completing difficult levels and challenges.
+6. Mobile experience: Improve touch controls and make the HUD responsive to smaller screens.
+7. Performance: Keep effects, particles and rendering optimized for lower-end computers.
+8. Save reliability: Validate saved data and protect progress against corrupted LocalStorage entries.
+
+
+
+
+########
+# MASTER GAME DEVELOPMENT PROMPT — EREN SURVIVAL
+
+## PROJECT IDENTITY
+
+**Game Title:** EREN SURVIVAL  
+**Genre:** 2D Pixel-Art Dark Fantasy Action Platformer  
+**Game Type:** Single-player, Level-Based Action Adventure  
+**Visual Style:** Premium Pixel Art, Dark Fantasy, Cinematic Lighting  
+**Platform:** Desktop Browser + Mobile Browser  
+**Technology:** React, TypeScript, HTML5 Canvas, CSS and JavaScript
+
+## 1. MAIN OBJECTIVE
+
+Upgrade and develop my existing game, EREN SURVIVAL, into a professional-quality, visually rich, fully playable 2D dark fantasy action game.
+
+IMPORTANT: First inspect and understand the entire existing source code. Do not create a completely different game.
+
+Preserve the identity, mechanics, level progression, character system, enemies, bosses, power system, shop, upgrades, achievements, sound system and existing save data.
+
+Improve the existing game substantially while keeping its original gameplay recognizable.
+
+The result must be a complete playable game, not a demo, static mockup or collection of screenshots.
+
+## 2. GAME WORLD AND ATMOSPHERE
+
+Create a mysterious fantasy world consisting of ten cursed realms.
+
+The world should feel dangerous, mysterious and immersive.
+
+Visual requirements:
+- Dark fantasy environments.
+- Beautiful pixel-art landscapes.
+- Atmospheric fog and environmental particles.
+- Glowing magical objects.
+- Detailed background scenery.
+- Cinematic lighting.
+- Dynamic shadows.
+- Animated environmental effects.
+- Distinct visual identities for every level.
+
+Use a consistent high-quality pixel-art style throughout the game.
+
+Avoid generic backgrounds and repetitive scenery.
+
+## 3. PLAYER CHARACTER
+
+Preserve the existing main character identity.
+
+Improve the character with:
+- Detailed pixel-art sprite.
+- Smooth running animation.
+- Jumping and falling animation.
+- Landing animation.
+- Idle breathing animation.
+- Damage animation.
+- Dash animation.
+- Magical casting animation.
+- Victory animation.
+- Defeat animation.
+
+The character should have consistent proportions and appearance in every animation.
+
+Add a visually impressive aura when the ultimate ability is activated.
+
+## 4. PLAYER MOVEMENT AND CONTROLS
+
+Maintain responsive platformer controls.
+
+Desktop controls:
+
+| Key | Action |
+|---|---|
+| A / Left Arrow | Move left |
+| D / Right Arrow | Move right |
+| Space | Jump |
+| F | Basic magical attack |
+| Q | Thunder |
+| E | Shield |
+| X | Fire Blast |
+| C | Dash |
+| Z | Ultimate |
+| 1–4 | Select unlocked magical focus |
+| ESC / P | Pause |
+
+Requirements:
+- Smooth acceleration and movement.
+- Responsive jumping.
+- Coyote time.
+- Jump buffering.
+- Optional double jump.
+- Proper platform collision.
+- Correct movement on moving platforms.
+- Consistent physics.
+- No unwanted movement after releasing keys.
+
+Mobile controls should include movement, jumping, attack and power buttons.
+
+## 5. SPECIAL POWERS
+
+Preserve all five existing abilities.
+
+### Thunder
+Create impressive lightning effects that strike nearby enemies.
+
+### Shield
+Create a glowing protective energy field around the player.
+
+### Fire Blast
+Create a powerful magical fire explosion with particles and visual effects.
+
+### Dash
+Allow the player to move quickly while temporarily avoiding damage.
+
+### Ultimate Power
+Create an impressive eight-second enhanced-power mode.
+
+Ultimate effects:
+- Golden aura.
+- Glowing eyes.
+- Orbiting particles.
+- Enhanced magical attacks.
+- Improved movement.
+- Special sound effects.
+- Cinematic activation animation.
+
+Keep the existing energy meter and cooldown system.
+
+Make every ability visually different and satisfying to activate.
+
+## 6. ENEMY SYSTEM
+
+Preserve the eight existing enemy categories:
+
+1. Basic enemy.
+2. Speed enemy.
+3. Armoured enemy.
+4. Flying enemy.
+5. Giant enemy.
+6. Bomber.
+7. Necromancer.
+8. Mimic.
+
+Improve their:
+- Pixel-art appearance.
+- Movement animations.
+- AI behaviour.
+- Movement variety.
+- Health indicators.
+- Visual effects.
+- Damage feedback.
+- Death animations.
+
+Enemies should have different behaviours rather than simply following the player.
+
+Maintain balanced difficulty progression.
+
+## 7. BOSS SYSTEM
+
+Preserve the four existing bosses.
+
+### Shadow King
+A dark fantasy boss with purple and crimson magical effects.
+
+### Ice Titan
+A gigantic frozen boss with icy attacks and blue visual effects.
+
+### Cyber Beast
+A futuristic monster with mechanical animations and neon effects.
+
+### Dark Lord
+The final boss of the game.
+
+The Dark Lord must have three distinct phases.
+
+Boss improvements:
+- Large, detailed pixel-art sprites.
+- Unique animations.
+- Individual attack patterns.
+- Clear attack-warning indicators.
+- Multiple phases where appropriate.
+- Distinctive sound effects.
+- Large boss health bars.
+- Cinematic entrance animations.
+- Special defeat sequences.
+
+Make boss encounters challenging but fair.
+
+Players must be able to understand incoming attacks and react to them.
+
+## 8. TEN LEVELS AND ENVIRONMENTS
+
+Preserve the following level names and progression.
+
+**LEVEL 1 — ABANDONED VILLAGE**
+
+- Dark abandoned village.
+- Basic enemies.
+- Introductory gameplay.
+- Stone platforms.
+- Distant village buildings.
+
+**LEVEL 2 — DARK FOREST**
+
+- Dense enchanted forest.
+- Fog and mysterious lighting.
+- Faster enemies.
+- Forest platforms.
+- Green magical atmosphere.
+
+**LEVEL 3 — LAVA CAVE**
+
+- Volcanic caves.
+- Animated lava.
+- Lava pits.
+- Fire-themed environmental effects.
+- Difficult jumping sections.
+
+**LEVEL 4 — FROZEN MOUNTAINS**
+
+- Snow-covered mountains.
+- Ice platforms.
+- Frozen atmosphere.
+- Flying enemies.
+- Slippery surfaces.
+
+**LEVEL 5 — SHADOW BOSS**
+
+- Dark purple boss arena.
+- Shadow King encounter.
+- Cinematic entrance.
+- Special boss health bar.
+
+**LEVEL 6 — HAUNTED CASTLE**
+
+- Gothic castle.
+- Moving platforms.
+- Haunted atmosphere.
+- Necromancers.
+- Spectral enemies.
+
+**LEVEL 7 — CYBER CITY**
+
+- Futuristic neon city.
+- Blue and cyan lighting.
+- Timed environmental hazards.
+- Ice Titan boss.
+
+**LEVEL 8 — ANCIENT TEMPLE**
+
+- Ancient golden temple.
+- Rune-based puzzle.
+- Sealed magical gate.
+- Environmental challenges.
+
+**LEVEL 9 — DEMON FORTRESS**
+
+- Dark red fortress.
+- Elite enemies.
+- Lava hazards.
+- Cyber Beast boss.
+
+**LEVEL 10 — FINAL WAR**
+
+- Epic final battlefield.
+- Dramatic dark atmosphere.
+- Powerful enemy waves.
+- Dark Lord final boss.
+- Three-phase final encounter.
+- Cinematic ending.
+
+Each level must have its own unique background, colour palette, environmental effects and gameplay identity.
+
+## 9. CHARACTER SKINS
+
+Preserve all eight existing skins:
+
+- Shadow Ranger.
+- Obsidian Knight.
+- Ember Warden.
+- Frost Sentinel.
+- Cyber Samurai.
+- Pumpkin Reaver.
+- Mecha Dragon.
+- Void Phantom.
+
+Improve their visual quality.
+
+Each skin should have:
+- Unique appearance.
+- Distinct colour scheme.
+- Unique head design.
+- Different cape or clothing details.
+- Special visual effects.
+- Proper pixel-art animations.
+
+Unlockable skins must remain connected to the existing shop and save system.
+
+## 10. SHOP AND PROGRESSION SYSTEM
+
+Preserve the existing shop interface and progression.
+
+Include:
+
+- Unlockable magical combat focuses.
+- Character skins.
+- Maximum health upgrades.
+- Attack speed upgrades.
+- Damage progression.
+- Movement speed upgrades.
+- Power cooldown upgrades.
+- Double jump.
+
+Use coins earned through gameplay.
+
+Every purchase must:
+- Check available coins.
+- Deduct the correct amount.
+- Update the save data.
+- Update the interface immediately.
+- Remain unlocked after refreshing the browser.
+
+Create a visually attractive shop with proper item descriptions and clear purchase states.
+
+## 11. DAILY CHALLENGES AND ACHIEVEMENTS
+
+Preserve the existing challenge system.
+
+Daily challenges:
+- Defeat enemies.
+- Activate special abilities.
+- Achieve combo streaks.
+- Collect coins.
+
+Achievements:
+- First Reckoning.
+- Storm Caller.
+- Unbroken Blade.
+- Ash Slayer.
+- Frost Breaker.
+- Circuit Breaker.
+- All-Time Warrior.
+
+Display progress bars, completion status and rewards.
+
+Give visual notifications when achievements are unlocked.
+
+## 12. GAME HUD
+
+Redesign the HUD to look professional.
+
+Display:
+
+- Player health.
+- Maximum health.
+- Ultimate energy.
+- Active shield duration.
+- Special ability cooldowns.
+- Current level.
+- Level name.
+- Score.
+- Coins.
+- Combo counter.
+- Remaining enemies.
+- Boss health.
+- Boss phase.
+- Minimap.
+
+Keep the HUD readable without blocking gameplay.
+
+Use responsive layouts for desktop and mobile.
+
+## 13. TITLE SCREEN AND MENUS
+
+Improve the existing title screen.
+
+Include:
+- EREN SURVIVAL logo.
+- Animated fantasy background.
+- Start Game.
+- Continue Game.
+- Level Selection.
+- Armory and Upgrades.
+- Character Skins.
+- Daily Challenges.
+- Achievements.
+- Settings.
+- Difficulty selection.
+
+Use professional typography, subtle animations, attractive buttons and smooth transitions.
+
+Maintain the dark fantasy identity.
+
+## 14. AUDIO AND SOUND DESIGN
+
+Preserve the existing procedural audio system.
+
+Improve:
+- Background music.
+- Boss music.
+- Jump sounds.
+- Attack sounds.
+- Magical ability sounds.
+- Coin collection sounds.
+- Enemy defeat sounds.
+- Damage sounds.
+- Victory sounds.
+- Menu interactions.
+
+Each biome should have a distinctive musical atmosphere.
+
+Boss music should feel more intense than normal level music.
+
+Include independent music and sound-effect volume controls.
+
+## 15. VISUAL EFFECTS AND ANIMATIONS
+
+Improve the entire visual presentation.
+
+Add:
+- Animated particles.
+- Magical explosions.
+- Lightning effects.
+- Fire effects.
+- Energy waves.
+- Glowing objects.
+- Environmental fog.
+- Screen shake.
+- Hit-stop effects.
+- Floating damage numbers.
+- Combo animations.
+- Cinematic transitions.
+
+Use effects carefully so they do not reduce performance or hide important gameplay information.
+
+## 16. GAMEPLAY AND LEVEL DESIGN IMPROVEMENTS
+
+Add optional improvements while preserving the original game:
+
+- More interesting platform arrangements.
+- Additional environmental challenges.
+- Hidden collectible coins.
+- Secret reward areas.
+- Better enemy placement.
+- More varied enemy behaviour.
+- Additional optional challenges.
+- Improved boss arenas.
+- Better level-completion sequences.
+
+Optionally introduce scrolling environments as an additional level mode, without breaking the existing fixed-arena gameplay.
+
+## 17. GAME OVER AND VICTORY SCREENS
+
+Create polished result screens.
+
+GAME OVER:
+- Show the defeated level.
+- Display final score.
+- Provide retry option.
+- Provide shop access.
+- Provide return-to-menu option.
+
+LEVEL VICTORY:
+- Show level completion.
+- Display earned coins.
+- Display score.
+- Show boss defeated, if applicable.
+- Provide next-level option.
+
+FINAL VICTORY:
+- Special cinematic ending.
+- Dark Lord defeat sequence.
+- Final score.
+- Total progress.
+- Congratulations screen.
+- Replay option.
+
+## 18. SAVE SYSTEM
+
+Preserve the LocalStorage save architecture.
+
+Save:
+- Unlocked levels.
+- Checkpoint.
+- Coins.
+- High score.
+- Purchased upgrades.
+- Unlocked skins.
+- Equipped skin.
+- Equipped magical focus.
+- Achievements.
+- Daily challenge progress.
+- Game settings.
+
+Do not erase existing player progress when upgrading the project.
+
+Add save-data validation and safe migration where necessary.
+
+## 19. TECHNICAL REQUIREMENTS
+
+Maintain the existing React + TypeScript + HTML5 Canvas architecture.
+
+Requirements:
+- Smooth gameplay targeting 60 FPS.
+- Responsive screen scaling.
+- Consistent collision detection.
+- Stable physics.
+- Optimized particle rendering.
+- Efficient enemy updates.
+- Proper animation timing.
+- Reliable save and load operations.
+- No memory leaks.
+- No broken controls.
+- No missing assets.
+- No console errors.
+
+The game must work in modern desktop and mobile browsers.
+
+Optimize for low-end computers. Avoid unnecessarily heavy libraries and oversized assets.
+
+## 20. IMPORTANT DEVELOPMENT RULES
+
+1. Study all existing source files before making changes.
+2. Preserve the original game identity.
+3. Preserve all ten existing levels.
+4. Preserve all four existing bosses.
+5. Preserve the five existing special powers.
+6. Preserve all eight character skins.
+7. Preserve the shop, challenges and achievements.
+8. Preserve existing save data.
+9. Do not replace the game with a generic platformer.
+10. Do not remove existing working mechanics.
+11. Do not use placeholder graphics for important characters.
+12. Do not use unrelated stock images.
+13. Do not create a static mockup instead of a playable game.
+14. Do not leave incomplete buttons or nonfunctional menus.
+15. Test every level and major gameplay system.
+
+## 21. FINAL EXPECTED RESULT
+
+Deliver a complete, polished and playable EREN SURVIVAL game.
+
+The final game should feel like a premium indie pixel-art action adventure.
+
+Prioritize these five things:
+
+1. Excellent pixel-art graphics.
+2. Smooth and satisfying gameplay.
+3. Interesting ten-level progression.
+4. Memorable boss encounters.
+5. Professional menus, HUD and progression systems.
+
+Most importantly, preserve what makes EREN SURVIVAL unique while making every part of the experience more polished, engaging and enjoyable.
+
+**FINAL INSTRUCTION: Upgrade my existing game source code directly. Do not just explain what should be done. Implement the improvements, maintain compatibility with the existing project, test the build and deliver the complete working game.**
+
+
+
+
+
+
+### important thing ---upgrading things to do :
+recommendation for the next version
+I would prioritize these improvements rather than simply adding more enemies.
+
+
+1. Professional character sprites
+
+Make the main character look like a proper pixel-art game protagonist, with smooth animations and consistent proportions.
+
+
+
+
+2. Better boss battles
+
+Make all four bosses feel unique, with their own arenas, animations and visual identities.
+
+
+
+
+3. Beautiful environments
+
+Make every level visually different instead of relying mainly on colour changes and basic silhouettes.
+
+
+
+
+4. Premium interface
+
+Improve the HUD, menus, shop and character selection screen.
+
+
+
+One final suggestion: Don't sacrifice performance for graphics. Keep the Canvas 2D rendering approach and optimize it carefully, particularly for lower-end computers.
